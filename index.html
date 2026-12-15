@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Accountant — المحاسب الذكي | كنان هلال</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #172033;
+      --muted: #556075;
+      --accent: #13315c;
+      --gold: #a67c2e;
+      --border: #e3e7ef;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #102542 0%, #1d3f73 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 12px 30px rgba(16, 37, 66, 0.14);
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8e6b8;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: #e6ecf5;
+      font-size: clamp(15px, 2.2vw, 17px);
+      max-width: 720px;
+      margin-bottom: 20px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #f5c451;
+      color: #161d2b;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      font-size: 17px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .notice {
+      background: #fff9ec;
+      border: 1px solid #f0d69b;
+      border-right: 5px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      font-size: 14.5px;
+      color: #2d2618;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Smart Accountant • المحاسب الذكي</div>
+      <h1>إدارة المبيعات والمخزون والفواتير بوضوح وسرعة</h1>
+      <p>
+        تطبيق عملي مصمم للمراكز التجارية والصيدليات ونقاط البيع، يعمل محلياً على جهازك لإدارة المخزون ومسح الباركود وإصدار الفواتير ومشاركتها أو طباعتها بسهولة.
+      </p>
+      <div class="actions">
+        <a id="downloadBtn" class="btn btn-primary" href="#" rel="noopener noreferrer">
+          تحميل أحدث نسخة (APK)
+        </a>
+        <a class="btn btn-secondary" href="#features">
+          استعراض المزايا
+        </a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <article class="card">
+        <h2>إدارة المخزون والتنبيه</h2>
+        <p>متابعة حركة المواد والكميات بدقة مع تنبيه واضح عند نفاد المواد من المخزون لتسهيل إعادة التزويد في الوقت المناسب.</p>
+      </article>
+
+      <article class="card">
+        <h2>الفواتير والطباعة والمشاركة</h2>
+        <p>إصدار الفواتير اليومية بسهولة مع إمكانية إرسال الفاتورة عبر واتساب أو طباعتها مباشرة بعد ضبط الطابعة في الإعدادات.</p>
+      </article>
+
+      <article class="card">
+        <h2>الباركود والعمل المحلي</h2>
+        <p>دعم مسح الباركود والعمل المستقر محلياً على الجهاز دون تعقيد، مع تجربة استخدام متجاوبة على الهواتف والشاشات اللوحية.</p>
+      </article>
+    </section>
+
+    <section class="notice">
+      <strong>تنويه المصدر الرسمي:</strong> جميع حقوق الملكية الفكرية والبرمجية لتطبيق <strong>Smart Accountant</strong> محفوظة للمبرمج والمطوّر <strong>كنان هلال</strong>. يُرجى الحصول على النسخة الصحيحة والتفعيل من المبرمج <strong>كنان هلال</strong> مباشرة حصراً وتجنب النسخ المعدّلة أو مجهولة المصدر.
+    </section>
+
+    <footer>
+      تطوير وبرمجة: <strong>كنان هلال</strong> — جميع الحقوق محفوظة.
+    </footer>
+  </main>
+
+  <script>
+    // ضع هنا رابط ملف APK المباشر أو رابط صفحة الإصدارات (Releases) عندما تجهز
+    const DOWNLOAD_URL = "#";
+
+    const btn = document.getElementById("downloadBtn");
+    if (DOWNLOAD_URL && DOWNLOAD_URL !== "#") {
+      btn.href = DOWNLOAD_URL;
+    } else {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        alert("سيتم تفعيل رابط التحميل المباشر فور إرفاق ملف النسخة.");
+      });
+    }
+  </script>
+</body>
+</html>
