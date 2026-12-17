@@ -7,12 +7,8 @@
   <style>
     :root {
       --bg: #f6f4ef;
-      --surface: #ffffff;
       --ink: #172033;
-      --muted: #556075;
-      --accent: #13315c;
       --gold: #a67c2e;
-      --border: #e3e7ef;
     }
 
     * {
@@ -165,6 +161,12 @@
       color: #161d2b;
     }
 
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
     .notice {
       background: #fff9ec;
       border: 1px solid #f0d69b;
@@ -220,6 +222,12 @@
       100% { background-position: 100% 50%; }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .radiant-footer-text {
+        animation: none;
+      }
+    }
+
     @media (max-width: 640px) {
       .hero-top {
         flex-direction: column-reverse;
@@ -250,7 +258,7 @@
         </div>
 
         <div class="app-icon-frame" aria-label="أيقونة تطبيق Smart Accountant">
-          <img id="appIconImg" src="1000477783.jpg" alt="Smart Accountant V_1.0.0" />
+          <img id="appIconImg" alt="Smart Accountant V_1.0.0" />
           <div id="appIconFallback" class="app-icon-fallback">
             <span class="monogram">SA</span>
             <strong style="font-size:12px;">Smart Accountant</strong>
@@ -260,14 +268,17 @@
       </div>
 
       <div class="actions">
-        <a id="downloadBtn" class="btn btn-primary" href="https://github.com/kenanhelall87-sys/smart-accountant/releases/download/v1.0.0/Smart_Accountant_v1.0.0_1797450188708.apk" rel="noopener noreferrer">
-          تحميل أحدث نسخة (APK)
+        <a id="repoDownloadBtn" class="btn btn-primary" href="https://github.com/kenanhelall87-sys/smart-accountant/releases/download/v1.0.0/Smart_Accountant_v1.0.0_1797450188708.apk" rel="noopener noreferrer">
+          تحميل مباشر من جيت هوب
+        </a>
+        <a id="mediafireDownloadBtn" class="btn btn-secondary" href="https://www.mediafire.com/file/dnb773119hkluf2/Smart_Accountant_v1.0.0_1797450188708.apk/file" rel="noopener noreferrer">
+          تحميل من موقع ميديا فاير
         </a>
       </div>
     </section>
 
     <section class="notice">
-      <strong>تنويه المصدر الرسمي:</strong> جميع حقوق الملكية الفكرية والبرمجية لتطبيق <strong>Smart Accountant</strong> محفوظة للمبرمج والمطوّر <strong>كنان هلال</strong>. <span class="alert-inline">تنبيه:</span> تجنب النسخ المعدلة أو مجهولة المصدر هذا هو الموقع الرسمي للبرنامج.
+      <strong>تنويه المصدر الرسمي:</strong> جميع حقوق الملكية الفكرية والبرمجية لتطبيق <strong>Smart Accountant</strong> محفوظة للمبرمج والمطوّر <strong>كنان هلال</strong>. <span class="alert-inline">تنبيه:</span> تجنب النسخ المعدلة أو مجهولة المصدر؛ فهذا هو الموقع الرسمي للبرنامج.
     </section>
 
     <footer>
@@ -280,23 +291,52 @@
   </main>
 
   <script>
-    const DOWNLOAD_URL = "https://github.com/kenanhelall87-sys/smart-accountant/releases/download/v1.0.0/Smart_Accountant_v1.0.0_1797450188708.apk";
+    const REPO_DOWNLOAD_URL = "https://github.com/kenanhelall87-sys/smart-accountant/releases/download/v1.0.0/Smart_Accountant_v1.0.0_1797450188708.apk";
+    const MEDIAFIRE_DOWNLOAD_URL = "https://www.mediafire.com/file/dnb773119hkluf2/Smart_Accountant_v1.0.0_1797450188708.apk/file";
     const APP_ICON_URL = "1000477783.jpg";
 
-    const btn = document.getElementById("downloadBtn");
+    function attachDownloadFeedback(buttonEl, url, loadingText) {
+      if (!buttonEl) return;
+      buttonEl.href = url;
+      const originalText = buttonEl.textContent.trim();
+
+      buttonEl.addEventListener("click", function () {
+        buttonEl.textContent = loadingText;
+        buttonEl.style.opacity = "0.85";
+
+        setTimeout(() => {
+          buttonEl.textContent = originalText;
+          buttonEl.style.opacity = "1";
+        }, 3000);
+      });
+    }
+
+    attachDownloadFeedback(
+      document.getElementById("repoDownloadBtn"),
+      REPO_DOWNLOAD_URL,
+      "جاري بدء التحميل..."
+    );
+
+    attachDownloadFeedback(
+      document.getElementById("mediafireDownloadBtn"),
+      MEDIAFIRE_DOWNLOAD_URL,
+      "جاري فتح ميديا فاير..."
+    );
+
     const iconImg = document.getElementById("appIconImg");
     const iconFallback = document.getElementById("appIconFallback");
 
-    if (btn) {
-      btn.href = DOWNLOAD_URL;
-    }
-
     if (iconImg && iconFallback) {
-      iconImg.src = APP_ICON_URL;
-      iconImg.addEventListener("error", function () {
+      const showFallback = () => {
         iconImg.style.display = "none";
         iconFallback.style.display = "flex";
-      });
+      };
+
+      iconImg.addEventListener("error", showFallback);
+      iconImg.src = APP_ICON_URL;
+      if (iconImg.complete && iconImg.naturalWidth === 0) {
+        showFallback();
+      }
     }
   </script>
 </body>
