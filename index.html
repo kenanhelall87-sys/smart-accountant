@@ -165,24 +165,6 @@
       color: #161d2b;
     }
 
-    .download-counter-box {
-      margin-top: 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      padding: 7px 14px;
-      border-radius: 12px;
-      font-size: 14px;
-    }
-
-    .download-counter-box strong {
-      color: #f5c451;
-      font-size: 16px;
-    }
-
     .notice {
       background: #fff9ec;
       border: 1px solid #f0d69b;
@@ -278,14 +260,9 @@
       </div>
 
       <div class="actions">
-        <a id="downloadBtn" class="btn btn-primary" href="https://www.mediafire.com/file/dnb773119hkluf2/Smart_Accountant_v1.0.0_1797450188708.apk/file" rel="noopener noreferrer">
+        <a id="downloadBtn" class="btn btn-primary" href="https://github.com/kenanhelall87-sys/smart-accountant/releases/download/v1.0.0/Smart_Accountant_v1.0.0_1797450188708.apk" rel="noopener noreferrer">
           تحميل أحدث نسخة (APK)
         </a>
-      </div>
-
-      <div class="download-counter-box" aria-live="polite">
-        <span>عدد مرات تحميلك للتطبيق:</span>
-        <strong id="downloadCountValue">...</strong>
       </div>
     </section>
 
@@ -305,16 +282,14 @@
   <script>
     const DOWNLOAD_URL = "https://github.com/kenanhelall87-sys/smart-accountant/releases/download/v1.0.0/Smart_Accountant_v1.0.0_1797450188708.apk";
     const APP_ICON_URL = "1000477783.jpg";
-    const COUNTER_NAMESPACE = "kenanhelall87-smart-accountant";
-    const COUNTER_KEY = "apk-downloads-v1";
-    const LOCAL_FALLBACK_KEY = "smart_accountant_apk_clicks_fallback";
 
     const btn = document.getElementById("downloadBtn");
-    const countEl = document.getElementById("downloadCountValue");
     const iconImg = document.getElementById("appIconImg");
     const iconFallback = document.getElementById("appIconFallback");
 
-    btn.href = DOWNLOAD_URL;
+    if (btn) {
+      btn.href = DOWNLOAD_URL;
+    }
 
     if (iconImg && iconFallback) {
       iconImg.src = APP_ICON_URL;
@@ -323,67 +298,6 @@
         iconFallback.style.display = "flex";
       });
     }
-
-    function getLocalFallbackCount() {
-      const val = parseInt(localStorage.getItem(LOCAL_FALLBACK_KEY) || "0", 10);
-      return Number.isNaN(val) ? 0 : val;
-    }
-
-    function setLocalFallbackCount(num) {
-      try {
-        localStorage.setItem(LOCAL_FALLBACK_KEY, String(Math.max(0, num)));
-      } catch (e) {}
-    }
-
-    function renderCount(num) {
-      if (typeof num === "number" && !Number.isNaN(num)) {
-        countEl.textContent = num.toLocaleString("en-US");
-      }
-    }
-
-    async function fetchRemoteCount() {
-      try {
-        const res = await fetch(`https://api.counterapi.dev/v1/${encodeURIComponent(COUNTER_NAMESPACE)}/${encodeURIComponent(COUNTER_KEY)}/`, {
-          cache: "no-store"
-        });
-        if (!res.ok) throw new Error("fetch failed");
-        const data = await res.json();
-        if (typeof data.count === "number") {
-          setLocalFallbackCount(data.count);
-          renderCount(data.count);
-          return;
-        }
-      } catch (e) {}
-      renderCount(getLocalFallbackCount());
-    }
-
-    function incrementDownloadCounter() {
-      const nextLocal = getLocalFallbackCount() + 1;
-      setLocalFallbackCount(nextLocal);
-      renderCount(nextLocal);
-
-      const endpoint = `https://api.counterapi.dev/v1/${encodeURIComponent(COUNTER_NAMESPACE)}/${encodeURIComponent(COUNTER_KEY)}/up`;
-      try {
-        if (navigator.sendBeacon) {
-          navigator.sendBeacon(endpoint);
-        }
-        fetch(endpoint, { method: "GET", cache: "no-store" })
-          .then(r => r.ok ? r.json() : null)
-          .then(data => {
-            if (data && typeof data.count === "number") {
-              setLocalFallbackCount(data.count);
-              renderCount(data.count);
-            }
-          })
-          .catch(() => {});
-      } catch (e) {}
-    }
-
-    btn.addEventListener("click", function () {
-      incrementDownloadCounter();
-    });
-
-    fetchRemoteCount();
   </script>
 </body>
 </html>
