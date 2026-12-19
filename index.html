@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Accountant — المحاسب الذكي | كنان هلال</title>
+  <title>Smart Accountant — المحاسب الذكي v2.0.0 | كنان هلال</title>
   <style>
     :root {
       --bg: #f6f4ef;
@@ -248,7 +248,7 @@
     <section class="hero">
       <div class="hero-top">
         <div class="hero-copy">
-          <div class="badge">Smart Accountant • المحاسب الذكي</div>
+          <div class="badge">Smart Accountant • المحاسب الذكي v2.0.0</div>
           <h1>إدارة المبيعات والمخزون والفواتير بوضوح وسرعة</h1>
           <p>
             تطبيق عملي مصمم للمراكز التجارية والصيدليات ونقاط البيع، يعمل محلياً على جهازك لإدارة المخزون ومسح الباركود وإصدار الفواتير ومشاركتها بسهولة.
@@ -256,20 +256,20 @@
         </div>
 
         <div class="app-icon-frame" aria-label="أيقونة تطبيق Smart Accountant">
-          <img id="appIconImg" alt="Smart Accountant V_1.0.0" />
+          <img id="appIconImg" alt="Smart Accountant V_2.0.0" />
           <div id="appIconFallback" class="app-icon-fallback">
             <span class="monogram">SA</span>
             <strong style="font-size:12px;">Smart Accountant</strong>
-            <span class="ver">V_1.0.0</span>
+            <span class="ver">V_2.0.0</span>
           </div>
         </div>
       </div>
 
       <div class="actions">
-        <a id="mediafireDownloadBtn" class="btn btn-primary" href="https://www.mediafire.com/file/xoj6m8c9wob0tm5/Smart_Accountant_v1.0.0_1797687242354.apk/file" rel="noopener noreferrer">
+        <a id="mediafireDownloadBtn" class="btn btn-primary" href="https://www.mediafire.com/file/llz8theiwbmupgd/Smart_Accountant_v2.0.0_1797690761825.apk/file" rel="noopener noreferrer">
           التحميل من موقع ميديا فاير
         </a>
-        <a id="repoDownloadBtn" class="btn btn-secondary" href="https://github.com/kenanhelall87-sys/smart-accountant/releases/download/smart-accountant-v1.0.0/Smart_Accountant_v1.0.0_1797687242354.apk" rel="noopener noreferrer">
+        <a id="repoDownloadBtn" class="btn btn-secondary" href="https://github.com/kenanhelall87-sys/smart-accountant/releases/download/smart-accountant-v2.0.0/Smart_Accountant_v2.0.0_1797690761825.apk" rel="noopener noreferrer">
           التحميل من GitHub
         </a>
       </div>
@@ -289,16 +289,21 @@
   </main>
 
   <script>
-    const REPO_DOWNLOAD_URL = "https://github.com/kenanhelall87-sys/smart-accountant/releases/download/smart-accountant-v1.0.0/Smart_Accountant_v1.0.0_1797687242354.apk";
-    const MEDIAFIRE_DOWNLOAD_URL = "https://www.mediafire.com/file/xoj6m8c9wob0tm5/Smart_Accountant_v1.0.0_1797687242354.apk/file";
+    const REPO_DOWNLOAD_URL = "https://github.com/kenanhelall87-sys/smart-accountant/releases/download/smart-accountant-v2.0.0/Smart_Accountant_v2.0.0_1797690761825.apk";
+    const MEDIAFIRE_DOWNLOAD_URL = "https://www.mediafire.com/file/llz8theiwbmupgd/Smart_Accountant_v2.0.0_1797690761825.apk/file";
     const APP_ICON_URL = "1000477783.jpg";
 
     function attachDownloadFeedback(buttonEl, url, loadingText) {
       if (!buttonEl) return;
-      buttonEl.href = url;
+      const cleanUrl = (url || "").trim();
+      buttonEl.href = cleanUrl || "#";
       const originalText = buttonEl.textContent.trim();
 
-      buttonEl.addEventListener("click", function () {
+      buttonEl.addEventListener("click", function (e) {
+        if (!cleanUrl) {
+          e.preventDefault();
+          return;
+        }
         buttonEl.textContent = loadingText;
         buttonEl.style.opacity = "0.85";
 
